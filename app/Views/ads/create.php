@@ -1,0 +1,13 @@
+<?php $pageTitle = 'Новое объявление'; require __DIR__ . '/../layouts/header.php'; ?>
+<a class="back-link" href="/">← К объявлениям</a>
+<section class="form-card">
+    <h1>Новое объявление</h1><p class="muted">Заполните информацию о товаре или услуге.</p>
+    <?php if (!empty($errors)): ?><div class="error-list"><ul><?php foreach ($errors as $error): ?><li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li><?php endforeach; ?></ul></div><?php endif; ?>
+    <form action="/create" method="post">
+        <label for="title">Название</label><input id="title" name="title" maxlength="120" required value="<?= htmlspecialchars($_POST['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+        <label for="description">Описание</label><textarea id="description" name="description" rows="6" required><?= htmlspecialchars($_POST['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+        <div class="form-row"><div><label for="price">Цена, ₽</label><input id="price" name="price" type="number" min="0" step="0.01" required value="<?= htmlspecialchars($_POST['price'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div><div><label for="city">Город</label><input id="city" name="city" maxlength="80" required value="<?= htmlspecialchars($_POST['city'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div></div>
+        <button class="button" type="submit">Опубликовать</button>
+    </form>
+</section>
+<?php require __DIR__ . '/../layouts/footer.php'; ?>

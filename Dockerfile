@@ -1,0 +1,10 @@
+FROM php:8.3-apache
+RUN apt-get update && apt-get install -y --no-install-recommends libonig-dev \
+    && docker-php-ext-install pdo pdo_mysql mbstring \
+    && apt-get purge -y --auto-remove libonig-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && a2enmod rewrite
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+    && sed -ri 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+COPY public/.htaccess /var/www/html/public/.htaccess
