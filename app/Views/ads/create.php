@@ -6,6 +6,13 @@
     <form action="/create" method="post">
         <label for="title">Название</label><input id="title" name="title" maxlength="120" required value="<?= htmlspecialchars($_POST['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
         <label for="description">Описание</label><textarea id="description" name="description" rows="6" required><?= htmlspecialchars($_POST['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+        <label for="category_id">Категория</label>
+        <select id="category_id" name="category_id" required>
+            <option value="">Выберите категорию</option>
+            <?php foreach ($categories as $category): ?>
+                <option value="<?= (int) $category['id'] ?>"<?= (string) ($_POST['category_id'] ?? '') === (string) $category['id'] ? ' selected' : '' ?>><?= htmlspecialchars($category['name'], ENT_QUOTES, 'UTF-8') ?></option>
+            <?php endforeach; ?>
+        </select>
         <div class="form-row"><div><label for="price">Цена, ₽</label><input id="price" name="price" type="number" min="0" step="0.01" required value="<?= htmlspecialchars($_POST['price'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div><div><label for="city">Город</label><input id="city" name="city" maxlength="80" required value="<?= htmlspecialchars($_POST['city'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div></div>
         <button class="button" type="submit">Опубликовать</button>
     </form>

@@ -3,11 +3,15 @@ declare(strict_types=1);
 
 final class AdController
 {
-    public function __construct(private Ad $ads) {}
+    public function __construct(private Ad $ads, private Category $categories) {}
 
     public function index(): void
     {
-        $ads = $this->ads->all();
+        $categoryId = filter_input(INPUT_GET, 'category', FILTER_VALIDATE_INT);
+        $categoryId = $categoryId && $this->categories->find($categoryId) ? $categoryId : null;
+        $categories = $this->categories->all();
+        $selectedCategory = $categoryId !== null ? $this->categories->find($categoryId) : null;
+        $ads = $this->ads->all($categoryId);
         require __DIR__ . '/../Views/ads/index.php';
     }
 
@@ -26,6 +30,7 @@ final class AdController
     public function create(): void
     {
         $errors = [];
+        $categories = $this->categories->all();
         require __DIR__ . '/../Views/ads/create.php';
     }
 
@@ -35,19 +40,23 @@ final class AdController
         $description = trim((string) ($_POST['description'] ?? ''));
         $city = trim((string) ($_POST['city'] ?? ''));
         $priceRaw = trim((string) ($_POST['price'] ?? ''));
+        $categoryRaw = $_POST['category_id'] ?? '';
+        $categoryId = filter_var($categoryRaw, FILTER_VALIDATE_INT);
         $errors = [];
+        $categories = $this->categories->all();
 
         if ($title === '' || mb_strlen($title) > 120) $errors[] = 'Название обязательно и должно быть не длиннее 120 символов.';
         if ($description === '') $errors[] = 'Описание обязательно.';
         if ($city === '' || mb_strlen($city) > 80) $errors[] = 'Укажите город (до 80 символов).';
         if (!is_numeric($priceRaw) || (float) $priceRaw < 0) $errors[] = 'Цена должна быть неотрицательным числом.';
+        if (!$categoryId || !$this->categories->find((int) $categoryId)) $errors[] = 'Выберите существующую категорию.';
 
         if ($errors) {
             require __DIR__ . '/../Views/ads/create.php';
             return;
         }
 
-        $id = $this->ads->create($title, $description, (float) $priceRaw, $city);
+        $id = $this->ads->create($title, $description, (float) $priceRaw, $city, (int) $categoryId);
         header('Location: /ad?id=' . $id, true, 303);
         exit;
     }

@@ -5,9 +5,11 @@ header('Content-Type: text/html; charset=UTF-8');
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../app/Models/Ad.php';
+require_once __DIR__ . '/../app/Models/Category.php';
 require_once __DIR__ . '/../app/Controllers/AdController.php';
 
-$controller = new AdController(new Ad(Database::connection()));
+$database = Database::connection();
+$controller = new AdController(new Ad($database), new Category($database));
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
 $method = $_SERVER['REQUEST_METHOD'];
 
