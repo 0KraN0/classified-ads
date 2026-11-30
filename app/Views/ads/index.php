@@ -22,6 +22,7 @@
             <div class="ad-card-top"><span class="tag"><?= htmlspecialchars($ad['category_name'], ENT_QUOTES, 'UTF-8') ?></span><span class="date"><?= htmlspecialchars($ad['city'], ENT_QUOTES, 'UTF-8') ?></span></div>
             <h3><a href="/ad?id=<?= (int) $ad['id'] ?>"><?= htmlspecialchars($ad['title'], ENT_QUOTES, 'UTF-8') ?></a></h3>
             <p><?= htmlspecialchars(mb_strimwidth($ad['description'], 0, 130, '…'), ENT_QUOTES, 'UTF-8') ?></p>
+            <p class="ad-author">Автор: <?= htmlspecialchars($ad['author_name'] ?: 'не указан', ENT_QUOTES, 'UTF-8') ?></p>
             <strong class="price"><?= number_format((float) $ad['price'], 0, ',', ' ') ?> ₽</strong>
         </article>
     <?php endforeach; ?>

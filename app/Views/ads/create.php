@@ -4,6 +4,7 @@
     <h1>Новое объявление</h1><p class="muted">Заполните информацию о товаре или услуге.</p>
     <?php if (!empty($errors)): ?><div class="error-list"><ul><?php foreach ($errors as $error): ?><li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li><?php endforeach; ?></ul></div><?php endif; ?>
     <form action="/create" method="post">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES, 'UTF-8') ?>">
         <label for="title">Название</label><input id="title" name="title" maxlength="120" required value="<?= htmlspecialchars($_POST['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
         <label for="description">Описание</label><textarea id="description" name="description" rows="6" required><?= htmlspecialchars($_POST['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
         <label for="category_id">Категория</label>

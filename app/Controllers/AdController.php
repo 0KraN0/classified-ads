@@ -29,6 +29,11 @@ final class AdController
 
     public function create(): void
     {
+        if (empty($_SESSION['user'])) {
+            header('Location: /login', true, 303);
+            exit;
+        }
+
         $errors = [];
         $categories = $this->categories->all();
         require __DIR__ . '/../Views/ads/create.php';
@@ -36,6 +41,11 @@ final class AdController
 
     public function store(): void
     {
+        if (empty($_SESSION['user'])) {
+            header('Location: /login', true, 303);
+            exit;
+        }
+
         $title = trim((string) ($_POST['title'] ?? ''));
         $description = trim((string) ($_POST['description'] ?? ''));
         $city = trim((string) ($_POST['city'] ?? ''));
@@ -56,7 +66,14 @@ final class AdController
             return;
         }
 
-        $id = $this->ads->create($title, $description, (float) $priceRaw, $city, (int) $categoryId);
+        $id = $this->ads->create(
+            $title,
+            $description,
+            (float) $priceRaw,
+            $city,
+            (int) $categoryId,
+            (int) $_SESSION['user']['id']
+        );
         header('Location: /ad?id=' . $id, true, 303);
         exit;
     }
