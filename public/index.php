@@ -47,6 +47,14 @@ try {
         $adController->create();
     } elseif ($path === '/create' && $method === 'POST') {
         $adController->store();
+    } elseif ($path === '/my-ads' && $method === 'GET') {
+        $adController->mine();
+    } elseif ($path === '/edit' && $method === 'GET') {
+        $adController->edit();
+    } elseif ($path === '/edit' && $method === 'POST') {
+        $adController->update();
+    } elseif ($path === '/delete' && $method === 'POST') {
+        $adController->delete();
     } elseif ($path === '/register' && $method === 'GET') {
         $authController->register();
     } elseif ($path === '/register' && $method === 'POST') {

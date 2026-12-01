@@ -14,6 +14,7 @@
         <nav>
             <a href="/">Все объявления</a>
             <?php if ($currentUser): ?>
+                <a href="/my-ads">Мои объявления</a>
                 <span class="user-greeting"><?= htmlspecialchars($currentUser['name'], ENT_QUOTES, 'UTF-8') ?></span>
                 <a class="nav-button" href="/create">Разместить объявление</a>
                 <form class="logout-form" action="/logout" method="post">

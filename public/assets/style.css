@@ -10,3 +10,7 @@
 .auth-switch a{color:var(--accent);font-weight:700;text-decoration:none}
 .ad-author{font-size:13px;color:var(--muted);margin:0 0 10px}
 @media(max-width:800px){.site-header nav .user-greeting{display:none}}
+
+
+/* Личный раздел и управление объявлениями */
+.page-heading{margin:38px 0 24px}.page-heading h1{font-size:32px;margin:0 0 6px}.my-ads-list{display:flex;flex-direction:column;gap:14px;margin-bottom:50px}.my-ad-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px}.my-ad-info h2{font-size:18px;margin:10px 0 4px}.my-ad-info h2 a{color:var(--ink);text-decoration:none}.my-ad-info p{margin:0;font-size:13px}.my-ad-actions,.owner-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.my-ad-actions form{margin:0}.button-secondary{background:#eef0ff;color:var(--accent)}.button-secondary:hover{background:#dfe3ff}.button-danger{background:#fff0ef;color:#b8322a}.button-danger:hover{background:#ffe0dd}.owner-actions{margin:24px 0}.owner-actions .back-link{margin:0}@media(max-width:620px){.my-ad-row{align-items:flex-start;flex-direction:column}.my-ad-actions{width:100%}}

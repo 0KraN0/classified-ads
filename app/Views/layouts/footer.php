@@ -1,4 +1,4 @@
 </main>
-<footer class="site-footer"><div class="container">Учебный сервис объявлений · Курсовая работа</div></footer>
+<footer class="site-footer"><div class="container">Cервис объявлений</div></footer>
 </body>
 </html>
