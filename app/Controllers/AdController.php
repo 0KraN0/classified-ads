@@ -9,9 +9,14 @@ final class AdController
     {
         $categoryId = filter_input(INPUT_GET, 'category', FILTER_VALIDATE_INT);
         $categoryId = $categoryId && $this->categories->find($categoryId) ? $categoryId : null;
+
+        $rawSearch = $_GET['q'] ?? '';
+        $searchQuery = is_string($rawSearch) ? trim($rawSearch) : '';
+        $searchQuery = mb_substr($searchQuery, 0, 120);
+
         $categories = $this->categories->all();
         $selectedCategory = $categoryId !== null ? $this->categories->find($categoryId) : null;
-        $ads = $this->ads->all($categoryId);
+        $ads = $this->ads->all($categoryId, $searchQuery !== '' ? $searchQuery : null);
         require __DIR__ . '/../Views/ads/index.php';
     }
 

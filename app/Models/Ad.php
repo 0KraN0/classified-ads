@@ -5,17 +5,35 @@ final class Ad
 {
     public function __construct(private PDO $db) {}
 
-    public function all(?int $categoryId = null): array
+    public function all(?int $categoryId = null, ?string $search = null): array
     {
         $sql = 'SELECT a.id, a.title, a.description, a.price, a.city, a.created_at,
                        c.id AS category_id, c.name AS category_name, u.name AS author_name
                 FROM ads a
                 INNER JOIN categories c ON c.id = a.category_id
                 LEFT JOIN users u ON u.id = a.user_id';
-        if ($categoryId !== null) $sql .= ' WHERE a.category_id = :category_id';
+        $conditions = [];
+        $parameters = [];
+
+        if ($categoryId !== null) {
+            $conditions[] = 'a.category_id = :category_id';
+            $parameters['category_id'] = $categoryId;
+        }
+
+        if ($search !== null && $search !== '') {
+            // Экранируем символы LIKE, чтобы пользователь искал их буквально.
+            $escapedSearch = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search);
+            $conditions[] = "a.title LIKE :search ESCAPE '!'";
+            $parameters['search'] = '%' . $escapedSearch . '%';
+        }
+
+        if ($conditions) {
+            $sql .= ' WHERE ' . implode(' AND ', $conditions);
+        }
         $sql .= ' ORDER BY a.created_at DESC';
+
         $statement = $this->db->prepare($sql);
-        $statement->execute($categoryId !== null ? ['category_id' => $categoryId] : []);
+        $statement->execute($parameters);
         return $statement->fetchAll();
     }
 

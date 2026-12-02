@@ -1,4 +1,4 @@
 </main>
-<footer class="site-footer"><div class="container">Cервис объявлений</div></footer>
+<footer class="site-footer"><div class="container">Сервис объявлений</div></footer>
 </body>
 </html>
